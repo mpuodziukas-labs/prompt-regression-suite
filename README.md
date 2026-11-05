@@ -2,6 +2,8 @@
 
 Proves: prompt engineering with versioned templates and a regression suite that fails on a broken version. Verify in 60s: `python3 evaluate.py`.
 
+Where this fits: NIST AI RMF function MEASURE. Sources in SOURCES.md.
+
 Prompt edits ship with no regression check, so a wording tweak silently breaks output format, length limits or refusal behavior. This suite lints prompt templates and fails the build when a new version regresses a case that an older version passed.
 
 ## Ticket
