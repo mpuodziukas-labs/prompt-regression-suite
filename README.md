@@ -134,7 +134,7 @@ The responses in `fixtures/cases.json` are recorded and synthetic: written by ha
 - 12 cases is a small corpus. A real suite needs cases drawn from production failure modes.
 - The linter is textual. It knows one variable syntax (`{{name}}`) and one delimiter pair, and does not prove a template is injection-proof.
 
-## Architecture
+## File map
 
 | Path | Role | Lines |
 |---|---|---|
