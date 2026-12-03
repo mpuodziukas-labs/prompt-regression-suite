@@ -6,6 +6,20 @@ Where this fits: NIST AI RMF function MEASURE. Sources in SOURCES.md.
 
 Prompt edits ship with no regression check, so a wording tweak silently breaks output format, length limits or refusal behavior. This suite lints prompt templates and fails the build when a new version regresses a case that an older version passed.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    P["prompts/v1.txt, v2.txt, v3.txt"] --> L["lint.py: lint_all()"]
+    X["fixtures/cases.json"] --> K["checks.py: score()"]
+    K --> G["regress.py: regressions()"]
+    L --> E["evaluate.py: run()"]
+    G --> E
+    E --> O["last line and exit code"]
+    M["mutants.py"] --> T["tests/test_proof.py"]
+    T --> K
+```
+
 ## Ticket
 
 | Field | Value |
@@ -36,6 +50,8 @@ python3 evaluate.py
 python3 regress.py v2 v3
 python3 -m pip install pytest && python3 -m pytest -q
 ```
+
+Container: `docker build -t prompt-regression-suite . && docker run --rm prompt-regression-suite`
 
 Python 3 standard library only. No network, no model call, no cost. The whole run takes well under a second.
 

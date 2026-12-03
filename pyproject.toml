@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-regression-suite"
+version = "0.1.0"
+description = "Lints versioned prompt templates and fails when a new version regresses a case an older version passed."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+py-modules = ["checks", "lint", "regress", "evaluate", "mutants"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
