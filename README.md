@@ -31,7 +31,6 @@ flowchart LR
 | Out of scope | Live model behavior, tone, factual accuracy, paraphrase quality and injection-proof guarantees (see Limitations). |
 | Owner | Michael Puodziukas, michael@puodziukas.dev |
 | Opened | 2026-10-10 |
-| Last verified | 2026-10-25, `planted regression caught` |
 | Oracle | `python3 evaluate.py`, last line `planted regression caught`; `python3 mutants.py`, last line `mutants killed 13/13` |
 | Dependencies | Runtime: Python 3 standard library only. Test: pytest (also needed by mutants.py). |
 | Supported platforms | macOS (both oracles measured here, rc=0); Linux through the ubuntu-latest runner in .github/workflows/ci.yml (not measured here). |
