@@ -67,6 +67,7 @@ Python 3 standard library only. No network, no model call, no cost. The whole ru
 
 `python3 evaluate.py` prints:
 
+<!-- results:start -->
 ```
 lint
   v1  clean
@@ -81,6 +82,7 @@ regression (pass to fail per case)
   v2 -> v3  2 regressions: c08 (behavior); c10 (length)
 planted regression caught
 ```
+<!-- results:end -->
 
 `python3 regress.py v2 v3` prints and exits 1:
 
