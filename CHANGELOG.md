@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-13
+- docs: intro states recorded responses, quick start installs nothing it needs, file map counts fixed
 - docs: README install line uses the hash-locked requirements file (--require-hashes)
 
 - ci: hash-locked test dependencies (--require-hashes) and SHA-pinned actions

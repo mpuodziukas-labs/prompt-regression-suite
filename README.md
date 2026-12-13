@@ -4,7 +4,7 @@ Proves: prompt engineering with versioned templates and a regression suite that 
 
 Where this fits: NIST AI RMF function MEASURE. Sources in SOURCES.md.
 
-Prompt edits ship with no regression check, so a wording tweak silently breaks output format, length limits or refusal behavior. This suite lints prompt templates and fails the build when a new version regresses a case that an older version passed.
+Prompt edits ship with no regression check, so a wording tweak silently breaks output format, length limits or refusal behavior. This suite lints prompt templates and fails the build when a new version's recorded responses regress a case that an older version's recordings passed. It never calls a model: recording the responses for a new version is a manual step outside this repo.
 
 ## Architecture
 
@@ -39,8 +39,9 @@ flowchart LR
 
 ```bash
 python3 evaluate.py
-python3 mutants.py
 ```
+
+The mutation check needs pytest, so install it first (see Run it in 60 seconds).
 
 ## Run it in 60 seconds
 
@@ -50,9 +51,9 @@ python3 regress.py v2 v3
 python3 -m pip install --require-hashes -r requirements-dev.txt && python3 -m pytest -q
 ```
 
-Container: `docker build -t prompt-regression-suite . && docker run --rm prompt-regression-suite`
+Container: `docker build -t prompt-regression-suite . && docker run --rm prompt-regression-suite`. The entrypoint is `python3 evaluate.py`, so the last line should be `planted regression caught`. The container path was not run for this README, and the image build downloads packages from the network.
 
-Python 3 standard library only. No network, no model call, no cost. The whole run takes well under a second.
+`evaluate.py` and `regress.py` use the Python 3 standard library only: no network, no model call, no cost. The pytest install line and the Docker build do use the network. Add `python3 mutants.py` after the pip step to run the mutation check.
 
 ## What is in it
 
@@ -142,7 +143,9 @@ The responses in `fixtures/cases.json` are recorded and synthetic: written by ha
 | `checks.py` | Rule checks and per-version scoring of recorded responses | 38 |
 | `lint.py` | Static linter for the prompt templates | 67 |
 | `regress.py` | Pass to fail comparison of two versions, exit code one on any regression | 29 |
-| `evaluate.py` | The oracle: lint, scoring and regression in one report | 42 |
+| `evaluate.py` | The oracle: lint, scoring and regression in one report | 45 |
+| `report.py` | Prints the results block that `make regen` writes into this README | 13 |
+| `tools/regen_table.py` | Rewrites or checks the README results block from `report.py` | 63 |
 | `mutants.py` | Mutation check: removes one defense per copy and requires red tests | 67 |
 | `tests/test_proof.py` | Proof tests: README matches output, lint rules, regression rules | 97 |
 | `fixtures/cases.json` | Recorded synthetic cases and the planted regression list | 144 |
