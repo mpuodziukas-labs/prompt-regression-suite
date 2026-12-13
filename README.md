@@ -47,7 +47,7 @@ python3 mutants.py
 ```
 python3 evaluate.py
 python3 regress.py v2 v3
-python3 -m pip install pytest && python3 -m pytest -q
+python3 -m pip install --require-hashes -r requirements-dev.txt && python3 -m pytest -q
 ```
 
 Container: `docker build -t prompt-regression-suite . && docker run --rm prompt-regression-suite`
@@ -114,7 +114,7 @@ Compare two versions yourself: `python3 regress.py v2 v3` (exit 0 no regressions
 | `regress.py` exits with code two | Not exactly two arguments, or a version name that has no recorded responses | Pass two known version names, for example `python3 regress.py v1 v2` | `python3 regress.py v1 v2` |
 | `lint.py` prints a line with errors for one template | An undeclared or unused variable, a missing `OUTPUT FORMAT:` line that names JSON, or an untrusted variable outside the delimited block | Edit the template named in the line until the error text is gone, and record the reason in `prompts/CHANGELOG.md` | `python3 lint.py` |
 | `mutants.py` prints a LIVE line | A removed defense that the tests do not detect, which is a gap in `tests/test_proof.py` | Add or tighten a test until that line prints RED | `python3 mutants.py` |
-| `mutants.py` prints `control FAIL` or `pattern matched` | The unmodified tests fail in the copy (for example pytest is missing), or the source line a mutant targets has moved | Run `python3 -m pip install pytest`, or update the pattern in `mutants.py` | `python3 mutants.py` |
+| `mutants.py` prints `control FAIL` or `pattern matched` | The unmodified tests fail in the copy (for example pytest is missing), or the source line a mutant targets has moved | Run `python3 -m pip install --require-hashes -r requirements-dev.txt`, or update the pattern in `mutants.py` | `python3 mutants.py` |
 
 ## Emergency procedure
 
