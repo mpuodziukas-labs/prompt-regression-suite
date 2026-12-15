@@ -20,6 +20,10 @@ flowchart LR
     T --> K
 ```
 
+## Selftest
+
+`make selftest` runs the planted-bug check: each planted bug must make the tests fail.
+
 ## Ticket
 
 | Field | Value |
