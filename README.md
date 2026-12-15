@@ -1,6 +1,6 @@
 # prompt-regression-suite
 
-Proves: prompt engineering with versioned templates and a regression suite that fails on a broken version. Verify in 60s: `python3 evaluate.py`.
+Shows: prompt engineering with versioned templates and a regression suite that fails on a broken version. Run it in 60s: `python3 evaluate.py`.
 
 Where this fits: NIST AI RMF function MEASURE. Sources in SOURCES.md.
 
@@ -28,7 +28,7 @@ flowchart LR
 | Status | LIVE |
 | Severity of a false pass | A prompt version that regresses a case an older version passed is released because the suite printed its expected output, and the broken format, length or refusal behavior reaches live traffic unnoticed. |
 | Scope (in) | Static lint of the prompt templates v1, v2 and v3, rule-based scoring of the 12 recorded synthetic cases, and the per-case pass to fail comparison between versions. |
-| Out of scope | Live model behavior, tone, factual accuracy, paraphrase quality and injection-proof guarantees (see Limitations). |
+| Out of scope | Live model behavior, tone, factual accuracy, paraphrase quality and injection-proof claims (see Limitations). |
 | Owner | Michael Puodziukas, michael@puodziukas.dev |
 | Opened | 2026-10-10 |
 | Oracle | `python3 evaluate.py`, last line `planted regression caught`; `python3 mutants.py`, last line `mutants killed 13/13` |
@@ -131,7 +131,7 @@ The responses in `fixtures/cases.json` are recorded and synthetic: written by ha
 
 ## Limitations
 
-- Recorded outputs, not live model calls: the suite proves the lint and regression machinery, not model quality.
+- Recorded outputs, not live model calls: the suite shows the lint and regression machinery, not model quality.
 - Scoring is rule-based (JSON shape, category match, refusal flag, length). It does not judge tone, factual accuracy or paraphrase quality.
 - 12 cases is a small corpus. A real suite needs cases drawn from production failure modes.
 - The linter is textual. It knows one variable syntax (`{{name}}`) and one delimiter pair, and does not prove a template is injection-proof.
