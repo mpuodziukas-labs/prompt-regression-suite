@@ -2,6 +2,26 @@
 
 Shows: prompt engineering with versioned templates and a regression suite that fails on a broken version. Run it in 60s: `python3 evaluate.py`.
 
+<!-- if-then:begin sha=cd99265e -->
+Holds a prompt change that fails a case the old version passed, naming the check.
+
+| if | then | expect |
+|---|---|---|
+| you want to see the bundled v3 prompt regress two cases against v2, blocked with exit 1 | run `python3 regress.py v2 v3` | exit 1, last lines below |
+
+```text
+REGRESSION c08: pass under v2, fails v3 on check(s): behavior
+REGRESSION c10: pass under v2, fails v3 on check(s): length
+v2 -> v3: 2 regressions
+```
+
+| caught | limit |
+|---|---|
+| REGRESSION c08 passes under v2 and fails v3 on behavior; REGRESSION c10 fails v3 on length; v2 -> v3: 2 regressions | Scores recorded outputs, not live model calls; scoring is rule based and 12 cases is a small corpus. |
+
+Exit 1 here is the gate holding this repo's own planted cases. It does not grade any other result.
+<!-- if-then:end -->
+
 Where this fits: NIST AI RMF function MEASURE. Sources in SOURCES.md.
 
 Prompt edits ship with no regression check, so a wording tweak silently breaks output format, length limits or refusal behavior. This suite lints prompt templates and fails the build when a new version's recorded responses regress a case that an older version's recordings passed. It never calls a model: recording the responses for a new version is a manual step outside this repo.
@@ -99,8 +119,8 @@ v2 -> v3: 2 regressions
 
 ## Normal procedure
 
-1. From the repo root run `python3 evaluate.py`. It prints one report and exits with code zero only when the lint is clean for every template and the regressions found equal the planted list in `fixtures/cases.json`; it exits with code one otherwise.
-2. Read the three sections. "lint" reports each template as clean or red. "scoring" counts the recorded cases whose rule checks all pass for that version. "regression" lists, for each neighbouring pair of versions, the cases that passed under the older one and fail under the newer one, with the failing check.
+1. From the repo root run `python3 evaluate.py`. It prints one report. It exits with code zero only when the lint is clean for every template and the regressions found equal the planted list in `fixtures/cases.json`. It exits with code one otherwise.
+2. Read the three sections. "lint" reports each template as clean or red. "scoring" counts the recorded cases whose rule checks all pass for that version. "regression" lists, for each neighbouring pair of versions, the cases that passed under the older one and fail under the newer one. It also gives the failing check.
 3. PASS means the last line reads `planted regression caught`, exactly as quoted here:
 
 ```text
@@ -126,7 +146,7 @@ Compare two versions yourself: `python3 regress.py v2 v3` (exit 0 no regressions
 The gate printed PASS but a prompt version that shipped is behaving worse than its predecessor.
 
 1. Freeze: stop promoting prompt versions on the strength of this suite, and record the repo commit, the shipped version and the case that went wrong.
-2. Replay: add the failing input and its recorded response for each version to `fixtures/cases.json`, add the missing rule to `checks.py` or `lint.py`, and add a mutant for it to `mutants.py`. Then run `python3 evaluate.py` and `python3 mutants.py` and expect the last lines quoted under Test and mutation evidence.
+2. Replay: add the failing input and its recorded response for each version to `fixtures/cases.json`. Add the missing rule to `checks.py` or `lint.py`. Add a mutant for it to `mutants.py`. Then run `python3 evaluate.py` and `python3 mutants.py` and expect the last lines quoted under Test and mutation evidence.
 3. Tell: the owner (michael@puodziukas.dev) and every team that releases prompts through this suite. Name the missing rule and the Limitations item that covers it.
 
 ## Honesty Statement
